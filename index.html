@@ -1,0 +1,190 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منيو مشويات الحمد</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#150d09;--card:#1a1210;--gold:#f7b733;--o1:#fb7f21;--o2:#e03a22;--tx:#f4ece4}
+*{box-sizing:border-box}body{margin:0;font-family:Cairo,sans-serif;color:var(--tx);min-height:100vh;
+background:radial-gradient(ellipse at 50% 110%,#7a2e0c 0,transparent 55%),var(--bg);padding:24px}
+.wrap{max-width:1300px;margin:auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;align-items:start}
+.col{display:flex;flex-direction:column;gap:34px}
+.box{position:relative;border:2px solid #b9801f;border-radius:26px;background:var(--card);padding:34px 18px 14px;margin-top:18px}
+.box h2{position:absolute;top:-20px;right:50%;transform:translateX(50%);margin:0;padding:6px 34px;border-radius:30px;
+background:linear-gradient(90deg,var(--o1),var(--o2));font-size:1.25rem;white-space:nowrap}
+table{width:100%;border-collapse:collapse}
+th{color:var(--o1);font-weight:700;font-size:.95rem;padding:4px;border-bottom:2px dashed #5a4630}
+td{padding:9px 4px;border-bottom:1px dashed #4a3a2c;font-weight:700;font-size:1.05rem}
+tr:last-child td{border-bottom:0}td.n{text-align:right}td.p,th.p{text-align:center;width:1%;white-space:nowrap}
+.pill{display:inline-block;min-width:62px;padding:2px 12px;border-radius:20px;background:linear-gradient(180deg,var(--o1),var(--o2));font-weight:900}
+.gold{color:var(--gold);font-weight:900;font-size:1.3rem}
+.mid{text-align:center;padding-top:10px}
+.brand{display:inline-block;background:#222;border-radius:40px;padding:2px 34px;font-family:Lalezar;font-size:2.6rem}
+.t1,.t2{font-family:Lalezar;line-height:1;margin:0}
+.t1{font-size:6.5rem;color:var(--o1);text-shadow:0 0 30px #f55a0066}
+.t2{font-size:7.5rem;color:#f3dfc0;text-shadow:0 0 30px #f5a62344}
+.hero{width:100%;max-width:420px;aspect-ratio:1.4;object-fit:cover;border-radius:30px;border:3px solid var(--gold);margin:18px auto}
+.tag{font-family:Lalezar;font-size:2.2rem;color:var(--o1);margin:10px 0}
+.note{border:3px solid var(--o1);border-radius:30px;padding:14px;background:linear-gradient(180deg,var(--o1),var(--o2));margin-top:12px}
+.note b{font-family:Lalezar;font-size:2.2rem;display:block}
+.tel{display:flex;align-items:center;gap:14px;font-size:2.1rem;font-weight:900;direction:ltr;justify-content:flex-end;margin:6px 0}
+.tel i{font-style:normal;background:var(--gold);color:#000;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem}
+.addr{text-align:center;margin-top:12px}.addr span{display:block;background:#3b2d22;color:var(--gold);border-radius:20px;padding:2px;margin-bottom:8px}
+@media(max-aspect-ratio:1/1){body{padding:10px 8px 24px}.wrap{grid-template-columns:1fr;gap:14px}.mid{order:-1}
+.t1{font-size:clamp(3.4rem,20vw,6rem)}.t2{font-size:clamp(3.8rem,23vw,7rem)}.brand{font-size:clamp(1.8rem,9vw,2.6rem)}
+.box{padding:30px 10px 8px}.box h2{font-size:1.1rem}td{font-size:1rem;padding:8px 2px}.gold{font-size:1.15rem}.pill{min-width:48px;padding:2px 8px}.tel{font-size:1.6rem}.hero{max-width:100%}}
+
+[hidden]{display:none!important}
+#adminView{font-family:Cairo,sans-serif;max-width:900px;margin:auto}
+#adminView .card{background:#1f1612;border:1px solid #5a4630;border-radius:16px;padding:16px;margin-bottom:16px}
+#adminView input,#adminView select,#adminView textarea{font:inherit;background:#2a1e18;color:#fff;border:1px solid #5a4630;border-radius:10px;padding:8px;width:100%}
+#adminView button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:8px 16px;cursor:pointer;color:#fff;background:#e0551f}
+#adminView button.g{background:#3b2d22}#adminView button.r{background:#a32217}
+#adminView :focus-visible{outline:2px solid #f7b733}
+#adminView .row{display:flex;gap:8px;align-items:center;margin:6px 0}#adminView .row>*{flex:1}#adminView .row>.x{flex:0 0 auto}#adminView .row>.nm{flex:2.5}
+#adminView .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}#adminView label{font-size:.85rem;color:#f7b733}
+#adminView .bar{position:sticky;top:0;background:#150d09;padding:10px 0;display:flex;gap:10px;align-items:center;z-index:5}
+#adminView #msg{color:#7ee787}#adminView #warn{background:#5a1d12;padding:10px;border-radius:10px}#adminView h3{margin:0 0 8px}
+@media(max-width:600px){#adminView .grid{grid-template-columns:1fr}#adminView .row{flex-wrap:wrap}}
+.fit,.fit body{height:100%;overflow:hidden}.fit body{padding:0}
+.fit .wrap{position:absolute;left:50%;top:50%;width:1600px;max-width:none;padding:28px;grid-template-columns:1fr 1fr 1fr;transform:translate(-50%,-50%) scale(var(--s,1))}
+.fit .mid{order:0}.fit .t1{font-size:6.5rem}.fit .t2{font-size:7.5rem}</style></head><body>
+<div id="menuView">
+<div class="wrap">
+ <div class="col" id="right"></div>
+ <div class="mid" id="mid"></div>
+ <div class="col" id="left"></div>
+</div>
+</div>
+<div id="adminView" hidden>
+<div class="c">
+<div id="login" class="card" hidden><h3>تسجيل الدخول</h3>
+ <div class="row"><input id="em" type="text" placeholder="اسم المستخدم" dir="ltr" autocomplete="username" autocapitalize="none"> <input id="pw" type="password" placeholder="كلمة السر" dir="ltr"><button class="x" id="go">دخول</button></div><div id="err" style="color:#ff8a7a"></div></div>
+<div id="app" hidden>
+ <div class="bar"><button id="save">حفظ ونشر التعديلات</button><button class="g" id="out">خروج</button><a href="#menu" style="color:#f7b733">فتح المنيو</a><span id="msg"></span></div>
+ <div id="root"></div></div></div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+/* 1) حط بيانات مشروع Firebase بتاعك هنا */
+const firebaseConfig = {
+  apiKey: "AIzaSyBaFOPNVTxteRQLiWZZ7gkiv7434_Zxb0M",
+  authDomain: "alhamed-2e1d2.firebaseapp.com",
+  projectId: "alhamed-2e1d2",
+  storageBucket: "alhamed-2e1d2.firebasestorage.app",
+  messagingSenderId: "445737391045",
+  appId: "1:445737391045:web:3f126e81061f1dd11731ac"
+};
+
+const DEFAULT = {
+  settings:{ name:"مطعم", title1:"مشويات", title2:"الحمد", tagline:"ركزي يا ست البيت",
+    note:"يوجد تسوية", noteSub:"فراخ • كفتة • كباب • كبدة", heroImg:"",
+    phones:["01550117217","01129875348"], addr1:"طنطا - 3 شارع الفاتح", addr2:"امام موقف الجملة بجوار ماركت سنابل" },
+  sections:[
+    {title:"مشويات الحمد", side:"right", columns:["ثمن","ربع","نصف","كيلو"], items:[
+      {name:"كفتة ضاني",prices:["--",200,400,800]},{name:"كفتة كندوز",prices:["--",150,300,590]},
+      {name:"طرب كندوز",prices:["--",165,350,650]},{name:"كباب مشكل",prices:["--",320,450,900]},
+      {name:"كباب ضاني",prices:["--",300,600,1200]},{name:"فراخ",prices:["--",85,170,330]},
+      {name:"كبده وقوانص",prices:["--",80,160,320]},{name:"كبده بقري",prices:["--",125,250,490]}]},
+    {title:"الوجبات", side:"left", columns:[], items:[
+      {name:"ربع فراخ+ارز+سلطة+طحينة",prices:[100]},{name:"ربع كفتة+ارز+سلطة+طحينة",prices:[170]},
+      {name:"ثمن كفتة+ارز+سلطة+طحينة",prices:[95]},{name:"طاجن معمر باللحمة",prices:[170]}]},
+    {title:"الإضافات", side:"left", columns:[], items:[
+      {name:"رز معمر",prices:[40]},{name:"ارز سادة صغير",prices:[15]},{name:"ارز سادة وسط",prices:[20]},
+      {name:"طحينة",prices:[7]},{name:"سلطة",prices:[7]},{name:"مخلل",prices:[7]}]},
+    {title:"ساندوتشات", side:"left", columns:["وسط","كبير"], items:[
+      {name:"كفتة",prices:[35,40]},{name:"كبد وقوانص",prices:[30,35]},{name:"حواوشي",prices:[30,35]},
+      {name:"حواوشي بالكبدة",prices:[35,40]},{name:"سجق",prices:[35,40]}]}
+  ]};
+
+let db=null, auth=null;
+if(firebaseConfig.projectId && window.firebase){
+  firebase.initializeApp(firebaseConfig); db=firebase.firestore(); auth=firebase.auth();
+}
+async function loadMenu(){
+  if(!db) return JSON.parse(JSON.stringify(DEFAULT));
+  try{ const d=await db.doc("menu/main").get(); if(d.exists) return d.data(); }catch(e){console.error(e)}
+  return JSON.parse(JSON.stringify(DEFAULT));
+}
+
+</script>
+<script>
+
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function renderMenu(){loadMenu().then(m=>{
+  const s=m.settings||{}, secs=m.sections||[];
+  const sec=x=>{const cols=x.columns||[];const n=Math.max(1,cols.length);
+    const head=cols.length?`<tr><th></th>${cols.map(c=>`<th class="p">${esc(c)}</th>`).join("")}</tr>`:"";
+    const rows=(x.items||[]).map(it=>`<tr><td class="n">${esc(it.name)}</td>${Array.from({length:n},(_,i)=>{
+      const v=(it.prices||[])[i];return `<td class="p">${n==1?`<span class="pill">${esc(v)}</span>`:`<span class="gold">${esc(v)}</span>`}</td>`}).join("")}</tr>`).join("");
+    return `<div class="box"><h2>${esc(x.title)}</h2><table>${head}${rows}</table></div>`};
+  right.innerHTML=secs.filter(x=>x.side=="right").map(sec).join("")+
+   `<div class="box"><h2>للاستفسار والتوصيل</h2>${(s.phones||[]).map(p=>`<div class="tel">${esc(p)}<i>☎</i></div>`).join("")}
+    <div class="addr"><span>العنوان</span><b>${esc(s.addr1)}</b><div>${esc(s.addr2)}</div></div></div>`;
+  left.innerHTML=secs.filter(x=>x.side!="right").map(sec).join("");
+  mid.innerHTML=`<div class="brand">${esc(s.name)}</div><h1 class="t1">${esc(s.title1)}</h1><h1 class="t2">${esc(s.title2)}</h1>
+   ${s.heroImg?`<img class="hero" src="${esc(s.heroImg)}" alt="">`:""}<div class="tag">${esc(s.tagline)}</div>
+   ${s.note?`<div class="note"><b>${esc(s.note)}</b>${esc(s.noteSub)}</div>`:""}`;
+  document.title="منيو "+(s.title1||"")+" "+(s.title2||"");
+fit()
+})}
+
+</script>
+<script>
+function initAdmin(){if(adminReady)return;adminReady=true;
+
+const $=id=>document.getElementById(id);let S;
+const e=s=>String(s??"").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+if(!auth){$("adminView").innerHTML='<div id="warn">بيانات Firebase ناقصة في أول الملف.</div>'}
+else{
+ auth.onAuthStateChanged(async u=>{$("login").hidden=!!u;$("app").hidden=!u;if(u){S=await loadMenu();draw()}});
+ const toEmail=u=>{u=u.trim().toLowerCase();return u.includes("@")?u:u+"@alhamed.app"};
+ $("go").onclick=()=>auth.signInWithEmailAndPassword(toEmail($("em").value),$("pw").value).catch(()=>$("err").textContent="اسم المستخدم أو كلمة السر غلط");
+ $("pw").onkeydown=ev=>{if(ev.key==="Enter")$("go").click()};
+ $("out").onclick=()=>auth.signOut();
+ $("save").onclick=async()=>{try{
+  S.sections.forEach(x=>x.items.forEach(it=>{const n=Math.max(1,x.columns.length);it.prices=Array.from({length:n},(_,k)=>(it.prices||[])[k]??"")}));
+  S=JSON.parse(JSON.stringify(S));
+  await db.doc("menu/main").set(S);flash("تم الحفظ ✔")}catch(x){console.error(x);flash("فشل الحفظ: "+(x.code||x.message))}};
+}
+function flash(t){$("msg").textContent=t;setTimeout(()=>$("msg").textContent="",3000)}
+function draw(){
+ const s=S.settings,F=[["name","اسم المطعم"],["title1","العنوان (سطر 1)"],["title2","العنوان (سطر 2)"],["tagline","الجملة تحت الصورة"],["note","جملة البانر (فاضي = إخفاء)"],["noteSub","تفاصيل البانر"],["heroImg","رابط صورة الأكل (اختياري)"],["addr1","العنوان"],["addr2","تفاصيل العنوان"]];
+ $("root").innerHTML=`<div class="card"><h3>بيانات عامة</h3><div class="grid">${F.map(([k,l])=>`<div><label>${l}</label><input data-p="settings.${k}" value="${e(s[k])}"></div>`).join("")}
+ <div><label>أرقام التليفون (رقم في كل سطر)</label><textarea data-ph rows="2" dir="ltr">${(s.phones||[]).join("\n")}</textarea></div></div></div>`+
+ S.sections.map((x,i)=>{const n=Math.max(1,x.columns.length);return `<div class="card"><div class="row"><div><label>اسم القسم</label><input data-p="sections.${i}.title" value="${e(x.title)}"></div>
+  <div><label>مكانه</label><select data-p="sections.${i}.side"><option value="right" ${x.side=="right"?"selected":""}>العمود الأيمن</option><option value="left" ${x.side!="right"?"selected":""}>العمود الأيسر</option></select></div>
+  <div><label>أعمدة الأسعار (افصل بفاصلة، فاضي = سعر واحد)</label><input data-cols="${i}" value="${e(x.columns.join("،"))}"></div></div>
+  ${x.items.map((it,j)=>`<div class="row"><input class="nm" data-p="sections.${i}.items.${j}.name" value="${e(it.name)}" placeholder="الصنف">
+   ${Array.from({length:n},(_,k)=>`<input inputmode="decimal" data-p="sections.${i}.items.${j}.prices.${k}" value="${e((it.prices||[])[k])}" placeholder="${e(x.columns[k]||"السعر")}">`).join("")}
+   <button class="r x" data-a="di" data-i="${i}" data-j="${j}" title="حذف">✕</button></div>`).join("")}
+  <div class="row"><button class="g x" data-a="ai" data-i="${i}">+ إضافة صنف</button><button class="g x" data-a="up" data-i="${i}">↑</button><button class="g x" data-a="dn" data-i="${i}">↓</button><button class="r x" data-a="ds" data-i="${i}">حذف القسم</button></div></div>`}).join("")+
+ `<button data-a="as">+ إضافة قسم جديد</button>`;
+}
+function setP(path,v){const k=path.split(".");let o=S;for(let i=0;i<k.length-1;i++)o=o[k[i]]??(o[k[i]]=isNaN(k[i+1])?{}:[]);o[k.at(-1)]=v}
+document.addEventListener("input",ev=>{const t=ev.target;if(t.dataset.p)setP(t.dataset.p,t.value);if("ph" in t.dataset)S.settings.phones=t.value.split("\n").map(x=>x.trim()).filter(Boolean)});
+document.addEventListener("change",ev=>{const t=ev.target;if(t.dataset.cols!==undefined){S.sections[t.dataset.cols].columns=t.value.split(/[,،]/).map(x=>x.trim()).filter(Boolean);draw()}if(t.tagName=="SELECT")draw()});
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-a]");if(!b)return;const{a,i,j}=b.dataset,A=S.sections,x=A[i];
+ if(a=="ai")x.items.push({name:"",prices:[]});
+ if(a=="di")x.items.splice(j,1);
+ if(a=="as")A.push({title:"قسم جديد",side:"left",columns:[],items:[{name:"",prices:[]}]});
+ if(a=="ds"&&confirm("متأكد من حذف القسم كله؟"))A.splice(i,1);
+ if(a=="up"&&i>0)[A[i-1],A[i]]=[A[i],A[i-1]];
+ if(a=="dn"&&i<A.length-1)[A[+i+1],A[i]]=[A[i],A[+i+1]];
+ draw()});
+
+}
+
+let adminReady=false;
+function route(){const a=location.hash==="#admin";document.getElementById("menuView").hidden=a;document.getElementById("adminView").hidden=!a;
+ document.title=a?"لوحة التحكم":document.title;if(a)initAdmin();else renderMenu();fit()}
+function fit(){const m=document.getElementById("menuView"),w=m.querySelector(".wrap");
+ const on=!m.hidden&&innerWidth>innerHeight;
+ document.documentElement.classList.toggle("fit",on);
+ if(on){w.style.setProperty("--s",1);const h=w.offsetHeight;w.style.setProperty("--s",Math.min(innerWidth/1600,innerHeight/h))}else w.style.removeProperty("--s")}
+let taps=0,tt;document.addEventListener("click",ev=>{if(!ev.target.closest(".tag"))return;taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);if(taps>=3){taps=0;location.hash="admin"}});
+addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit);
+addEventListener("hashchange",route);route();fit();
+
+</script></body></html>
