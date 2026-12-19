@@ -6,7 +6,7 @@
 :root{--bg:#150d09;--card:#1a1210;--gold:#f7b733;--o1:#fb7f21;--o2:#e03a22;--tx:#f4ece4}
 *{box-sizing:border-box}
 html{background:var(--bg);height:100%}
-body{margin:0;font-family:var(--f-body,Cairo),sans-serif;color:var(--tx);min-height:100%}
+body{margin:0;font-family:Cairo,sans-serif;color:var(--tx);min-height:100%}
 #menuView{overflow-x:hidden;background:var(--bg)}
 .wrap{width:1600px;height:1132px;margin:0 auto;padding:40px;
   display:grid;grid-template-columns:520px 400px 550px;justify-content:space-between;align-items:start;
@@ -23,17 +23,14 @@ tr:last-child td{border-bottom:0}td.n{text-align:right}td.p,th.p{text-align:cent
 .pill{display:inline-block;min-width:62px;padding:2px 12px;border-radius:20px;background:linear-gradient(180deg,var(--o1),var(--o2));font-weight:900}
 .gold{color:var(--gold);font-weight:900;font-size:1.3rem}
 .mid{text-align:center;padding-top:10px}
-.brand{display:inline-block;background:#222;border-radius:40px;padding:2px 34px;font-family:var(--f-title,Lalezar);font-size:2.6rem}
-.t1,.t2{font-family:var(--f-title,Lalezar);line-height:1;margin:0}
+.brand{display:inline-block;background:#222;border-radius:40px;padding:2px 34px;font-family:Lalezar;font-size:2.6rem}
+.t1,.t2{font-family:Lalezar;line-height:1;margin:0}
 .t1{font-size:6.5rem;color:var(--o1);text-shadow:0 0 30px #f55a0066}
 .t2{font-size:7.5rem;color:#f3dfc0;text-shadow:0 0 30px #f5a62344}
 .hero{width:100%;max-width:420px;aspect-ratio:1.4;object-fit:cover;border-radius:30px;border:3px solid var(--gold);margin:18px auto}
-.tag{font-family:var(--f-title,Lalezar);font-size:2.2rem;color:var(--o1);margin:10px 0}
+.tag{font-family:Lalezar;font-size:2.2rem;color:var(--o1);margin:10px 0}
 .note{border:3px solid var(--o1);border-radius:30px;padding:14px;background:linear-gradient(180deg,var(--o1),var(--o2));margin-top:12px}
-.note b{font-family:var(--f-title,Lalezar);font-size:2.2rem;display:block}
-.pics{position:relative;width:400px;height:300px;margin:18px auto}
-.pic{position:absolute;width:250px;height:250px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
-.pic.p0{left:0;top:10px}.pic.p1{right:0;top:0;width:230px;height:230px}
+.note b{font-family:Lalezar;font-size:2.2rem;display:block}
 .tel{display:flex;align-items:center;gap:14px;font-size:2.1rem;font-weight:900;direction:ltr;justify-content:flex-end;margin:6px 0}
 .tel i{font-style:normal;background:var(--gold);color:#000;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem}
 .addr{text-align:center;margin-top:12px}.addr span{display:block;background:#3b2d22;color:var(--gold);border-radius:20px;padding:2px;margin-bottom:8px}
@@ -82,7 +79,7 @@ const firebaseConfig = {
 
 const DEFAULT = {
   settings:{ name:"مطعم", title1:"مشويات", title2:"الحمد", tagline:"ركزي يا ست البيت",
-    note:"يوجد تسوية", noteSub:"فراخ • كفتة • كباب • كبدة", heroImg1:"", heroImg2:"", fontTitle:"Lalezar", fontBody:"Cairo",
+    note:"يوجد تسوية", noteSub:"فراخ • كفتة • كباب • كبدة", heroImg:"",
     phones:["01550117217","01129875348"], addr1:"طنطا - 3 شارع الفاتح", addr2:"امام موقف الجملة بجوار ماركت سنابل" },
   sections:[
     {title:"مشويات الحمد", side:"right", columns:["ثمن","ربع","نصف","كيلو"], items:[
@@ -115,10 +112,6 @@ async function loadMenu(){
 <script>
 
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const FONTS=["Lalezar","Cairo","Tajawal","Almarai","Changa","Reem Kufi","Amiri","Harmattan","Aref Ruqaa","Rakkas","Marhey"];
-function loadFont(n){if(!document.querySelector(`link[data-font="${n}"]`)){const l=document.createElement("link");l.rel="stylesheet";l.dataset.font=n;l.href="https://fonts.googleapis.com/css2?family="+n.replace(/ /g,"+")+":wght@400;700;900&display=swap";document.head.appendChild(l)}}
-function applyFonts(s){const t=s.fontTitle||"Lalezar",b=s.fontBody||"Cairo";loadFont(t);loadFont(b);document.documentElement.style.setProperty("--f-title",`'${t}'`);document.documentElement.style.setProperty("--f-body",`'${b}'`)}
-function picsHTML(s){const u=[s.heroImg1,s.heroImg2].filter(Boolean);return u.length?`<div class="pics">${u.map((x,i)=>`<img class="pic p${i}" src="${esc(x)}" alt="">`).join("")}</div>`:""}
 function renderMenu(){loadMenu().then(m=>{
   const s=m.settings||{}, secs=m.sections||[];
   const sec=x=>{const cols=x.columns||[];const n=Math.max(1,cols.length);
@@ -131,9 +124,8 @@ function renderMenu(){loadMenu().then(m=>{
     <div class="addr"><span>العنوان</span><b>${esc(s.addr1)}</b><div>${esc(s.addr2)}</div></div></div>`;
   left.innerHTML=secs.filter(x=>x.side!="right").map(sec).join("");
   mid.innerHTML=`<div class="brand">${esc(s.name)}</div><h1 class="t1">${esc(s.title1)}</h1><h1 class="t2">${esc(s.title2)}</h1>
-   ${picsHTML(s)}<div class="tag">${esc(s.tagline)}</div>
+   ${s.heroImg?`<img class="hero" src="${esc(s.heroImg)}" alt="">`:""}<div class="tag">${esc(s.tagline)}</div>
    ${s.note?`<div class="note"><b>${esc(s.note)}</b>${esc(s.noteSub)}</div>`:""}`;
-  applyFonts(s);
   document.title="منيو "+(s.title1||"")+" "+(s.title2||"");
 fit()
 })}
@@ -158,10 +150,8 @@ else{
 }
 function flash(t){$("msg").textContent=t;setTimeout(()=>$("msg").textContent="",3000)}
 function draw(){
- const s=S.settings,F=[["name","اسم المطعم"],["title1","العنوان (سطر 1)"],["title2","العنوان (سطر 2)"],["tagline","الجملة تحت الصورة"],["note","جملة البانر (فاضي = إخفاء)"],["noteSub","تفاصيل البانر"],["heroImg1","رابط الصورة الأولى (الدائرة الكبيرة)"],["heroImg2","رابط الصورة الثانية (الدائرة الصغيرة)"],["addr1","العنوان"],["addr2","تفاصيل العنوان"]];
+ const s=S.settings,F=[["name","اسم المطعم"],["title1","العنوان (سطر 1)"],["title2","العنوان (سطر 2)"],["tagline","الجملة تحت الصورة"],["note","جملة البانر (فاضي = إخفاء)"],["noteSub","تفاصيل البانر"],["heroImg","رابط صورة الأكل (اختياري)"],["addr1","العنوان"],["addr2","تفاصيل العنوان"]];
  $("root").innerHTML=`<div class="card"><h3>بيانات عامة</h3><div class="grid">${F.map(([k,l])=>`<div><label>${l}</label><input data-p="settings.${k}" value="${e(s[k])}"></div>`).join("")}
- <div><label>خط العناوين</label><select data-p="settings.fontTitle">${FONTS.map(f=>`<option ${(s.fontTitle||"Lalezar")==f?"selected":""}>${f}</option>`).join("")}</select></div>
- <div><label>خط النصوص</label><select data-p="settings.fontBody">${FONTS.map(f=>`<option ${(s.fontBody||"Cairo")==f?"selected":""}>${f}</option>`).join("")}</select></div>
  <div><label>أرقام التليفون (رقم في كل سطر)</label><textarea data-ph rows="2" dir="ltr">${(s.phones||[]).join("\n")}</textarea></div></div></div>`+
  S.sections.map((x,i)=>{const n=Math.max(1,x.columns.length);return `<div class="card"><div class="row"><div><label>اسم القسم</label><input data-p="sections.${i}.title" value="${e(x.title)}"></div>
   <div><label>مكانه</label><select data-p="sections.${i}.side"><option value="right" ${x.side=="right"?"selected":""}>العمود الأيمن</option><option value="left" ${x.side!="right"?"selected":""}>العمود الأيسر</option></select></div>
