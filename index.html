@@ -156,12 +156,10 @@ else{
   S=JSON.parse(JSON.stringify(S));
   await db.doc("menu/main").set(S);flash("تم الحفظ ✔")}catch(x){console.error(x);flash("فشل الحفظ: "+(x.code||x.message))}};
 }
-function readImg(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,800/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",0.85))};im.src=r.result};r.readAsDataURL(file)}
 function flash(t){$("msg").textContent=t;setTimeout(()=>$("msg").textContent="",3000)}
 function draw(){
  const s=S.settings,F=[["name","اسم المطعم"],["title1","العنوان (سطر 1)"],["title2","العنوان (سطر 2)"],["tagline","الجملة تحت الصورة"],["note","جملة البانر (فاضي = إخفاء)"],["noteSub","تفاصيل البانر"],["heroImg1","رابط الصورة الأولى (الدائرة الكبيرة)"],["heroImg2","رابط الصورة الثانية (الدائرة الصغيرة)"],["addr1","العنوان"],["addr2","تفاصيل العنوان"]];
- $("root").innerHTML=`<div class="card"><h3>بيانات عامة</h3><div class="grid">${F.map(([k,l])=>`<div><label>${l}</label><input data-p="settings.${k}" value="${String(s[k]||"").startsWith("data:")?"(صورة من الجهاز)":e(s[k])}"></div>`).join("")}
- <div class="row"><div><label>صورة 1 من الجهاز (تتحفظ مع الحفظ)</label><input type="file" accept="image/*" data-img="heroImg1"></div><div><label>صورة 2 من الجهاز (تتحفظ مع الحفظ)</label><input type="file" accept="image/*" data-img="heroImg2"></div></div>
+ $("root").innerHTML=`<div class="card"><h3>بيانات عامة</h3><div class="grid">${F.map(([k,l])=>`<div><label>${l}</label><input data-p="settings.${k}" value="${e(s[k])}"></div>`).join("")}
  <div><label>خط العناوين</label><select data-p="settings.fontTitle">${FONTS.map(f=>`<option ${(s.fontTitle||"Lalezar")==f?"selected":""}>${f}</option>`).join("")}</select></div>
  <div><label>خط النصوص</label><select data-p="settings.fontBody">${FONTS.map(f=>`<option ${(s.fontBody||"Cairo")==f?"selected":""}>${f}</option>`).join("")}</select></div>
  <div><label>أرقام التليفون (رقم في كل سطر)</label><textarea data-ph rows="2" dir="ltr">${(s.phones||[]).join("\n")}</textarea></div></div></div>`+
@@ -177,7 +175,6 @@ function draw(){
 function setP(path,v){const k=path.split(".");let o=S;for(let i=0;i<k.length-1;i++)o=o[k[i]]??(o[k[i]]=isNaN(k[i+1])?{}:[]);o[k.at(-1)]=v}
 document.addEventListener("input",ev=>{const t=ev.target;if(t.dataset.p)setP(t.dataset.p,t.value);if("ph" in t.dataset)S.settings.phones=t.value.split("\n").map(x=>x.trim()).filter(Boolean)});
 document.addEventListener("change",ev=>{const t=ev.target;if(t.dataset.cols!==undefined){S.sections[t.dataset.cols].columns=t.value.split(/[,،]/).map(x=>x.trim()).filter(Boolean);draw()}if(t.tagName=="SELECT")draw()});
-document.addEventListener("change",ev=>{const t=ev.target;if(!t.dataset||!t.dataset.img||!t.files||!t.files[0])return;readImg(t.files[0],u=>{S.settings[t.dataset.img]=u;draw();flash("تم تجهيز الصورة، اضغط حفظ")})});
 document.addEventListener("click",ev=>{const b=ev.target.closest("[data-a]");if(!b)return;const{a,i,j}=b.dataset,A=S.sections,x=A[i];
  if(a=="ai")x.items.push({name:"",prices:[]});
  if(a=="di")x.items.splice(j,1);
