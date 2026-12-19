@@ -7,8 +7,8 @@
 *{box-sizing:border-box}
 html{background:var(--bg);height:100%}
 body{margin:0;font-family:Cairo,sans-serif;color:var(--tx);min-height:100%}
-#menuView{position:fixed;inset:0;overflow:hidden;background:var(--bg);display:flex;align-items:center;justify-content:center}
-.wrap{flex:none;width:1600px;height:1132px;padding:40px;
+#menuView{overflow-x:hidden;background:var(--bg)}
+.wrap{width:1600px;height:1132px;margin:0 auto;padding:40px;
   display:grid;grid-template-columns:520px 400px 550px;justify-content:space-between;align-items:start;
   background:radial-gradient(ellipse at 50% 110%,#7a2e0c 0,transparent 55%),var(--bg);
   zoom:var(--s,1)}
@@ -183,7 +183,7 @@ function fit(){
   const m=document.getElementById("menuView");
   if(m.hidden) return;
   const w=m.querySelector(".wrap");
-  w.style.setProperty("--s", Math.min(innerWidth/1600, innerHeight/1132));
+  w.style.setProperty("--s", document.documentElement.clientWidth/1600);
 }
 addEventListener("orientationchange",()=>setTimeout(fit,300));
 addEventListener("load",fit);
